@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>堺市 学校給食献立 🎸 KYUSHOKU ROCK</title>
+<style>
+  :root{
+    --main:#036FB1;      /* イメージカラー */
+    --main-dark:#024e7d;
+    --main-light:#4aa8dd;
+    --ink:#101820;
+    --paper:#f4f7fa;
+    --accent:#ffd23f;    /* ロックなイエロー */
+    --danger:#ff2e63;    /* ロックなピンクレッド */
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0;}
+
+  body{
+    font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",YuGothic,Meiryo,sans-serif;
+    background:
+      radial-gradient(circle at 20% 10%, rgba(3,111,177,.25), transparent 40%),
+      radial-gradient(circle at 90% 80%, rgba(255,46,99,.18), transparent 45%),
+      var(--ink);
+    color:#fff;
+    min-height:100vh;
+    padding:16px;
+    -webkit-tap-highlight-color:transparent;
+  }
+
+  /* うっすらノイズ／ライブ会場っぽい背景 */
+  body::before{
+    content:"";
+    position:fixed;inset:0;z-index:-1;
+    background-image:
+      repeating-linear-gradient(135deg, rgba(255,255,255,.02) 0 2px, transparent 2px 8px);
+    pointer-events:none;
+  }
+
+  .wrap{max-width:640px;margin:0 auto;}
+
+  /* ===== ヘッダー ===== */
+  header{
+    text-align:center;
+    padding:22px 14px 26px;
+    background:linear-gradient(160deg, var(--main-dark), var(--main));
+    border:3px solid #fff;
+    border-radius:18px;
+    box-shadow:0 0 0 4px var(--ink), 0 12px 30px rgba(0,0,0,.5);
+    position:relative;
+    overflow:hidden;
+  }
+  header .flash{
+    position:absolute;top:-30px;right:-20px;width:120px;opacity:.85;
+    transform:rotate(15deg);
+  }
+  header .flash2{
+    position:absolute;bottom:-34px;left:-18px;width:110px;opacity:.7;
+    transform:rotate(-160deg);
+  }
+  header h1{
+    font-size:clamp(22px,7vw,34px);
+    letter-spacing:1px;
+    text-shadow:3px 3px 0 var(--ink), -1px -1px 0 var(--danger);
+    line-height:1.2;
+  }
+  header .sub{
+    margin-top:8px;font-size:13px;font-weight:700;
+    letter-spacing:2px;color:var(--accent);
+    text-shadow:1px 1px 0 var(--ink);
+  }
+  header .guitar{width:64px;margin:6px auto 0;display:block;filter:drop-shadow(2px 2px 0 rgba(0,0,0,.4));}
+
+  /* ===== 日付選択 ===== */
+  .picker{
+    margin-top:20px;
+    background:#fff;
+    color:var(--ink);
+    border:3px solid var(--ink);
+    border-radius:16px;
+    padding:16px;
+    box-shadow:6px 6px 0 var(--danger);
+  }
+  .picker label{
+    display:flex;align-items:center;gap:8px;
+    font-weight:800;font-size:15px;margin-bottom:10px;color:var(--main-dark);
+  }
+  .picker .pin{width:22px;}
+  .row{display:flex;gap:8px;flex-wrap:wrap;}
+  input[type="date"]{
+    flex:1 1 auto;min-width:0;
+    font-size:16px;font-weight:700;
+    padding:12px 14px;
+    border:3px solid var(--ink);
+    border-radius:12px;
+    background:var(--paper);
+    color:var(--ink);
+  }
+  input[type="date"]:focus{outline:none;border-color:var(--main);box-shadow:0 0 0 3px var(--main-light);}
+
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;}
+  .chip{
+    border:2px solid var(--main);
+    background:#fff;color:var(--main-dark);
+    font-weight:800;font-size:12px;
+    padding:8px 12px;border-radius:999px;cursor:pointer;
+    transition:.15s;
+  }
+  .chip:hover{background:var(--main);color:#fff;}
+  .chip.rand{border-color:var(--danger);color:var(--danger);}
+  .chip.rand:hover{background:var(--danger);color:#fff;}
+
+  /* ===== 献立カード ===== */
+  .card{
+    margin-top:20px;
+    background:linear-gradient(180deg,#ffffff, #eef4f9);
+    color:var(--ink);
+    border:3px solid var(--ink);
+    border-radius:18px;
+    padding:20px 18px 24px;
+    box-shadow:8px 8px 0 var(--main);
+    position:relative;
+    overflow:hidden;
+    animation:pop .25s ease;
+  }
+  @keyframes pop{from{transform:scale(.96);opacity:0;}to{transform:scale(1);opacity:1;}}
+
+  .card .date-badge{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--ink);color:#fff;
+    font-weight:800;font-size:14px;
+    padding:8px 14px;border-radius:999px;
+    letter-spacing:1px;
+  }
+  .card .date-badge .dow{
+    background:var(--accent);color:var(--ink);
+    padding:2px 8px;border-radius:6px;font-size:12px;
+  }
+  .card .area{
+    display:inline-block;margin-left:8px;
+    font-size:12px;font-weight:800;color:#fff;
+    background:var(--main);padding:6px 10px;border-radius:8px;
+  }
+
+  .menu-title{
+    margin:16px 0 12px;
+    font-size:18px;font-weight:900;color:var(--main-dark);
+    display:flex;align-items:center;gap:8px;
+  }
+  .menu-title .note{width:24px;}
+
+  ul.menu{list-style:none;}
+  ul.menu li{
+    display:flex;align-items:center;gap:12px;
+    padding:12px 12px;
+    margin-bottom:8px;
+    background:#fff;
+    border:2px solid #d7e4ef;
+    border-left:8px solid var(--main);
+    border-radius:10px;
+    font-size:16px;font-weight:700;
+    box-shadow:2px 2px 0 rgba(3,111,177,.12);
+  }
+  ul.menu li .pk{width:26px;flex:0 0 26px;}
+  ul.menu li:nth-child(odd){border-left-color:var(--danger);}
+  ul.menu li:nth-child(3n){border-left-color:var(--accent);}
+
+  .empty{
+    text-align:center;padding:26px 10px;color:#555;font-weight:700;
+  }
+  .empty img{width:90px;margin-bottom:12px;opacity:.9;}
+  .empty small{display:block;margin-top:8px;color:#888;font-weight:600;}
+
+  /* ===== フッター ===== */
+  footer{
+    margin:26px 0 10px;text-align:center;
+    font-size:12px;color:#9fb4c4;line-height:1.7;
+  }
+  footer .hr{
+    height:3px;margin:0 auto 14px;max-width:120px;
+    background:linear-gradient(90deg,var(--danger),var(--accent),var(--main));
+    border-radius:3px;
+  }
+  footer b{color:var(--accent);}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <!-- 稲妻 -->
+    <svg class="flash" viewBox="0 0 64 64" fill="none"><path d="M36 2 14 36h14l-6 26 30-40H36l8-20z" fill="#ffd23f" stroke="#101820" stroke-width="3" stroke-linejoin="round"/></svg>
+    <svg class="flash2" viewBox="0 0 64 64" fill="none"><path d="M36 2 14 36h14l-6 26 30-40H36l8-20z" fill="#ff2e63" stroke="#101820" stroke-width="3" stroke-linejoin="round"/></svg>
+
+    <h1>🤘 KYUSHOKU ROCK</h1>
+    <div class="sub">堺市（堺区・西区）学校給食 献立チェッカー</div>
+
+    <!-- ギター -->
+    <svg class="guitar" viewBox="0 0 64 64" fill="none">
+      <path d="M8 56c-4-4-4-12 2-16 5-3 9-2 12 1l18-18-3-3 4-4 3 3 6-6-2-2 5-5 6 6-5 5-2-2-6 6 3 3-4 4-3-3-18 18c3 3 4 7 1 12-4 6-12 6-16 2z" fill="#101820" stroke="#ffd23f" stroke-width="2.5" stroke-linejoin="round"/>
+      <circle cx="18" cy="46" r="5" fill="#ffd23f"/>
+    </svg>
+  </header>
+
+  <div class="picker">
+    <label>
+      <svg class="pin" viewBox="0 0 24 24" fill="none"><path d="M12 2C7.6 2 4 5.6 4 10c0 6 8 12 8 12s8-6 8-12c0-4.4-3.6-8-8-8z" fill="#036FB1" stroke="#101820" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="10" r="3" fill="#fff"/></svg>
+      日付をえらんでROCK ON！
+    </label>
+    <div class="row">
+      <input type="date" id="dateInput" />
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <div id="result"></div>
+
+  <footer>
+    <div class="hr"></div>
+    データ：堺市（堺区・西区）2026年7月 学校給食献立<br>
+    🎸 Powered by <b>KYUSHOKU ROCK</b> — Stay Hungry, Stay Loud 🤘
+  </footer>
+
+</div>
+
+<script>
+/* ================= 献立データ ================= */
+const MENU = [
+  {date:"2026-07-01", dow:"水", area:"堺区・西区", items:["ごはん","みそ汁","はもの梅肉ソースかけ","かぼちゃの煮物","牛乳"]},
+  {date:"2026-07-02", dow:"木", area:"堺区・西区", items:["ごはん","沖縄風ラーメン","ゴーヤーチャンプルー","牛乳"]},
+  {date:"2026-07-03", dow:"金", area:"堺区・西区", items:["ごはん","七夕汁","さばのピリッと焼き","きんぴらごぼう","牛乳"]},
+  {date:"2026-07-06", dow:"月", area:"堺区・西区", items:["ミニコッペパン","ペペロンチーノ","ツナサラダ","しょうゆドレッシング","牛乳"]},
+  {date:"2026-07-07", dow:"火", area:"堺区・西区", items:["ごはん","みそ汁","あじフライ","小松菜と豚肉の煮浸し","牛乳"]},
+  {date:"2026-07-08", dow:"水", area:"堺区・西区", items:["ごはん","五目汁","豚丼","焼き枝豆","牛乳"]},
+  {date:"2026-07-09", dow:"木", area:"堺区・西区", items:["ごはん","小松菜と厚揚げのそぼろ煮","じゃがいもの磯辺焼き","牛乳"]},
+  {date:"2026-07-10", dow:"金", area:"堺区・西区", items:["ミルクパン","ミネストローネ","ツナとポテトのマヨネーズ風味焼き","牛乳"]},
+  {date:"2026-07-13", dow:"月", area:"堺区・西区", items:["コッペパン","オニオンスープ","鶏肉の夏野菜煮込み","チョコレートクリーム","牛乳"]},
+  {date:"2026-07-14", dow:"火", area:"堺区・西区", items:["ごはん","とうがんのみそ汁","焼きししゃも","じゃがいものうま煮","牛乳"]},
+  {date:"2026-07-15", dow:"水", area:"堺区・西区", items:["ごはん","夏野菜カレーライス","ビーンズサラダ","マヨ風ドレッシング","フルーツゼリー（もも）","牛乳"]},
+  {date:"2026-07-16", dow:"木", area:"堺区・西区", items:["ごはん","モロヘイヤ入りスープ","豚肉のマスタード炒め","牛乳"]}
+];
+const MENU_MAP = Object.fromEntries(MENU.map(m => [m.date, m]));
+const MIN = MENU[0].date, MAX = MENU[MENU.length-1].date;
+
+/* ロックなピック（メニューアイコン）SVG */
+const PICK = '<svg class="pk" viewBox="0 0 24 24" fill="none"><path d="M12 2c5 0 8 3 8 7 0 5-5 9-8 13-3-4-8-8-8-13 0-4 3-7 8-7z" fill="#036FB1" stroke="#101820" stroke-width="2" stroke-linejoin="round"/></svg>';
+const NOTE = '<svg class="note" viewBox="0 0 24 24" fill="none"><path d="M9 18V5l10-2v13" stroke="#036FB1" stroke-width="2.5" stroke-linecap="round"/><circle cx="6" cy="18" r="3" fill="#ff2e63"/><circle cx="16" cy="16" r="3" fill="#ffd23f"/></svg>';
+
+/* ================= 描画 ================= */
+const resultEl = document.getElementById('result');
+const dateInput = document.getElementById('dateInput');
+dateInput.min = MIN; dateInput.max = MAX;
+
+function render(dateStr){
+  const m = MENU_MAP[dateStr];
+  if(!m){
+    resultEl.innerHTML = `
+      <div class="card">
+        <div class="empty">
+          <svg viewBox="0 0 64 64" fill="none"><path d="M36 2 14 36h14l-6 26 30-40H36l8-20z" fill="#e0e7ee" stroke="#036FB1" stroke-width="3" stroke-linejoin="round"/></svg>
+          <div>この日は給食データがありません 🥁</div>
+          <small>土日祝や登録のない日はメニューがありません。<br>下のボタンから提供日を選んでね。</small>
+        </div>
+      </div>`;
+    return;
+  }
+  const lis = m.items.map(i => `<li>${PICK}<span>${i}</span></li>`).join('');
+  resultEl.innerHTML = `
+    <div class="card">
+      <span class="date-badge">${fmt(m.date)} <span class="dow">${m.dow}</span></span>
+      <span class="area">${m.area}</span>
+      <div class="menu-title">${NOTE} 今日のセットリスト🎶</div>
+      <ul class="menu">${lis}</ul>
+    </div>`;
+}
+
+function fmt(d){
+  const [y,mo,da] = d.split('-');
+  return `${y}年${Number(mo)}月${Number(da)}日`;
+}
+
+/* 日付ショートカットチップ */
+const chips = document.getElementById('chips');
+MENU.forEach(m=>{
+  const b = document.createElement('button');
+  b.className='chip';
+  b.textContent = `${Number(m.date.split('-')[2])}日(${m.dow})`;
+  b.onclick = ()=>{ dateInput.value = m.date; render(m.date); };
+  chips.appendChild(b);
+});
+const rnd = document.createElement('button');
+rnd.className='chip rand';
+rnd.textContent='🎲 ランダム';
+rnd.onclick = ()=>{ const m = MENU[Math.floor(Math.random()*MENU.length)]; dateInput.value=m.date; render(m.date); };
+chips.appendChild(rnd);
+
+/* イベント */
+dateInput.addEventListener('change', e => render(e.target.value));
+
+/* 初期表示：初日 */
+dateInput.value = MIN;
+render(MIN);
+</script>
+</body>
+</html>
